@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>جزیره‌ی دانایی</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#14365c;--sea:#1fb5c4;--deep:#0d7fa6;--sand:#ffe3a3;--leaf:#35a85a;--coral:#ff6b57;--sun:#ffc52e;--foam:#fffaf0}
+body{font-family:Vazirmatn,"Noto Naskh Arabic",Tahoma,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;background:linear-gradient(#35c6cf,#1594b4 60%,#0d6f99) fixed}
+#app{max-width:480px;margin:auto;text-align:center;direction:rtl}
+svg{display:block}
+button{font:inherit;font-weight:bold;color:var(--ink);border:0;cursor:pointer;background:none}
+.hero{background:linear-gradient(#8fdcff,#d8f4ff 70%,#ffe9bd);padding:14px 16px 0}
+.hero h1{font-size:38px;color:var(--foam);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;line-height:1.6}
+.hero .row{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:20px 20px 4px 20px;padding:8px 14px;margin-bottom:46px;font-size:16px;font-weight:bold}
+.map{position:relative}.map svg{width:100%;height:auto}
+.isle{cursor:pointer}.isle.lock{cursor:default;filter:grayscale(.85) brightness(.92)}
+.isle.now .flag{animation:bob 1.2s ease-in-out infinite}
+.wave{animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(18px)}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.play{padding:12px 16px;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pill{background:var(--foam);border:3px solid var(--ink);border-radius:30px;padding:4px 16px;box-shadow:0 4px 0 var(--ink);font-size:18px}
+.lives{display:flex;gap:4px}.lives svg{width:34px;height:31px}
+.dots{display:flex;gap:6px;margin:18px 0 8px}.dots i{flex:1;height:12px;border-radius:8px;background:#0004}.dots i.on{background:var(--sun)}
+.sign{position:relative;margin:10px 0 0;border:5px solid #6b3f1d;border-radius:18px;padding:14px 10px 20px;background:repeating-linear-gradient(#d9a15c 0 30px,#c98f4b 30px 33px);box-shadow:0 8px 0 #0004}
+.sign span{display:inline-block;border-radius:20px;padding:2px 16px;background:var(--leaf);color:#fff;font-weight:bold}.sign span.ant{background:#c9382a}
+.word{font-size:52px;font-weight:bold;color:var(--foam);-webkit-text-stroke:7px #5a3215;paint-order:stroke fill;line-height:1.7}
+.guide{display:flex;justify-content:center;margin:6px 0;min-height:130px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opts button{min-height:86px;font-size:24px;background:var(--sand);border:4px solid var(--ink);border-radius:46% 46% 30% 30%/40% 40% 34% 34%;box-shadow:0 7px 0 var(--ink)}
+.opts button:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.opts button.ok{background:#7ee08f;animation:pop .45s}.opts button.no{background:var(--coral);animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes shake{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
+.end{margin:12vh 16px 0;background:var(--foam);border:5px solid var(--ink);border-radius:30px;padding:20px;box-shadow:0 10px 0 #0004}
+.end svg{margin:auto}.end h2{margin:10px 0}
+.stars{display:flex;justify-content:center;gap:8px;direction:ltr}.stars svg{width:62px;height:60px;margin:0;animation:pop .6s both}.stars svg:nth-child(2){animation-delay:.25s}.stars svg:nth-child(3){animation-delay:.5s}
+.big{background:var(--sun);border:4px solid var(--ink);border-radius:40px;box-shadow:0 7px 0 var(--ink);padding:10px 34px;font-size:22px;margin:14px 0 6px}
+.confetti{position:fixed;top:-20px;width:11px;height:18px;z-index:5;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+button:focus-visible{outline:4px solid #fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.tabs{display:flex;gap:6px;padding:10px 8px;background:#ffe9bd}
+.tabs button{flex:1;background:var(--foam);border:3px solid var(--ink);border-radius:18px;padding:8px 2px;font-size:16px;box-shadow:0 4px 0 var(--ink)}
+.tabs button.on{background:var(--sun);transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.word.ask{font-size:25px;-webkit-text-stroke:5px #5a3215;line-height:1.9}
+.logo,.title{color:var(--foam);margin:8px}.logo{font-size:36px;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
+.hint{color:#fff;font-weight:bold;margin:6px 0 14px;font-size:18px}
+.opts button b{display:block;font-size:40px}.opts button small{display:block;font-size:14px}.opts button svg{margin:auto}
+.opts button:disabled:not(.ok):not(.no){opacity:.6}
+.menu{margin-top:22px}.menu button{background:var(--foam);border-radius:20px;font-size:18px}
+.hero .top{margin-bottom:4px}#land{margin-bottom:12px}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="جزیره‌ی دانایی"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1594b4"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.webmanifest"><style>#app{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{-webkit-user-select:none;user-select:none;touch-action:manipulation}</style></head>
+<body><main id="app"></main><script>// مخزن کلمات: درس|نوع|کلمه|جواب
+// درس ۰ یعنی «تمرین عمومی». نوع: مترادف یا متضاد
+const WORDS = `
+۰|مترادف|دشوار|سخت
+۰|مترادف|ضخیم|کلفت
+۰|مترادف|ماهر|چیره‌دست
+۰|مترادف|انبوه|فراوان
+۰|مترادف|اثر|علامت
+۰|مترادف|داوری|قضاوت
+۰|مترادف|معرفت|شناخت
+۰|مترادف|غوک|قورباغه
+۰|مترادف|پوشش|لباس
+۰|مترادف|دریغ|افسوس
+۰|مترادف|پذیرفت|قبول کرد
+۰|مترادف|گریخت|فرار کرد
+۰|مترادف|رمه|گلّه
+۰|مترادف|تیره|تاریک
+۰|مترادف|قشر|لایه
+۰|مترادف|پهنه|میدان
+۰|مترادف|حکیم|دانشمند
+۰|مترادف|قصد|اراده
+۰|مترادف|قضا|سرنوشت
+۰|مترادف|چاره|راه حل
+۰|مترادف|تعلیم|آموزش
+۰|مترادف|لطیف|نرم
+۰|مترادف|جامه|لباس
+۰|مترادف|ده|روستا
+۰|مترادف|امیر|حاکم
+۰|مترادف|فرمان|دستور
+۰|مترادف|شهرت|نیک‌نامی
+۰|مترادف|رخسار|صورت
+۰|مترادف|محور|مرکز
+۰|مترادف|نشاط‌انگیز|شادی‌آور
+۰|مترادف|ابداع|نوآوری
+۰|مترادف|ویژه|مخصوص
+۰|مترادف|خویش|خود
+۰|مترادف|قریحه|ذوق
+۰|مترادف|خشنود|خوشحال
+۰|مترادف|پیک|خبررسان
+۰|مترادف|بالگرد|هلی‌کوپتر
+۰|مترادف|نمایان|آشکار
+۰|مترادف|دلنشین|جذّاب
+۰|مترادف|مهاجرت|کوچ
+۰|متضاد|پایان|شروع
+۰|متضاد|تیره|روشن
+۰|متضاد|زیبا|زشت
+۰|متضاد|دشوار|آسان
+۰|متضاد|گرم|سرد
+۰|متضاد|ضخیم|نازک
+۰|متضاد|قبل|بعد
+۰|متضاد|اوایل|اواخر
+۰|متضاد|طولانی|کوتاه
+۰|متضاد|دور|نزدیک
+۰|متضاد|نو|کهنه
+۰|متضاد|کمیاب|فراوان
+۰|متضاد|دانایی|نادانی
+۰|متضاد|خوشحال|ناراحت
+۰|متضاد|راست|چپ
+۰|متضاد|بیرون|داخل
+۰|متضاد|بیدار|خواب
+۰|متضاد|سختی|راحتی
+۰|متضاد|باسواد|بی‌سواد
+۰|متضاد|درست|غلط
+۰|متضاد|خوب|بد
+۰|متضاد|کمتر|بیشتر
+۰|متضاد|وارد|خارج
+۰|متضاد|مجازی|واقعی
+۰|متضاد|آغاز|انجام
+۰|متضاد|دوست|دشمن
+۰|متضاد|شاد|غمگین
+۰|متضاد|حاضر|غایب
+۰|متضاد|جدید|قدیم
+۰|متضاد|اولین|آخرین
+۰|متضاد|کم|زیاد
+۰|متضاد|بلند|پست
+`;
+// پرسش‌های درس‌ها: کتاب|درس|پرسش|پاسخ درست|غلط|غلط|غلط
+// این پرسش‌ها خودمان نوشته‌ایم و باید با کتاب درسی تطبیق داده شوند.
+const QUIZ = `
+علوم|۱|برای شناختن چیزهای اطرافمان، اول چه می‌کنیم؟|با دقت مشاهده می‌کنیم|زود نتیجه می‌گیریم|حدس می‌زنیم و می‌رویم|چشم‌ها را می‌بندیم
+علوم|۱|بوی گل را با کدام حس می‌فهمیم؟|بویایی|بینایی|شنوایی|چشایی
+علوم|۱|حدس‌زدنِ نتیجه پیش از آزمایش چه نام دارد؟|پیش‌بینی|مشاهده|اندازه‌گیری|گزارش
+علوم|۱|برای مقایسه‌ی درست در آزمایش، چند چیز را تغییر می‌دهیم؟|فقط یک چیز|همه‌چیز|سه چیز|هرچه شد
+علوم|۱|دمای آب را با چه اندازه می‌گیریم؟|دماسنج|خط‌کش|ترازو|ساعت
+علوم|۱|ذرّه‌بین چه کمکی می‌کند؟|چیزها را بزرگ‌تر می‌بینیم|صدا را بلندتر می‌شنویم|وزن را می‌فهمیم|دما را می‌فهمیم
+علوم|۱|بعد از مشاهده و جمع‌کردن اطلاعات چه می‌کنیم؟|نتیجه‌گیری|فراموش‌کردن|پاک‌کردن دفتر|خوابیدن
+علوم|۱|طول یک برگ را با چه اندازه می‌گیریم؟|خط‌کش|دماسنج|ترازو|قطب‌نما
+ریاضی|۱|«سی و چهار هزار و پانصد و شش» کدام است؟|۳۴۵۰۶|۳۴۵۶۰|۳۰۴۵۶|۳۴۰۵۶
+ریاضی|۱|بزرگ‌ترین عدد پنج‌رقمی کدام است؟|۹۹۹۹۹|۹۰۰۰۰|۱۰۰۰۰|۹۹۹۹
+ریاضی|۱|ارزش رقم ۷ در عدد ۵۷۲۱۴ چقدر است؟|۷۰۰۰|۷۰۰|۷۰|۷۰۰۰۰
+ریاضی|۱|ده تا ده‌هزار تا چقدر می‌شود؟|صد هزار|ده هزار|هزار|یک میلیون
+ریاضی|۱|عدد بعد از ۴۹۹۹۹ کدام است؟|۵۰۰۰۰|۴۹۹۹۰|۴۰۰۰۰|۵۹۹۹۹
+ریاضی|۱|در الگوی «۳، ۷، ۱۱، ۱۵» عدد بعدی چیست؟|۱۹|۱۸|۲۰|۱۷
+ریاضی|۱|در الگوی «۲، ۴، ۸، ۱۶» عدد بعدی چیست؟|۳۲|۲۴|۱۸|۲۰
+ریاضی|۱|ماشینی عدد را سه برابر و بعد یکی اضافه می‌کند. خروجیِ ۵ چیست؟|۱۶|۱۵|۹|۱۸
+اجتماعی|۱|به کسانی که نزدیک خانه‌ی ما زندگی می‌کنند چه می‌گوییم؟|همسایه|مسافر|مهمان|فروشنده
+اجتماعی|۱|کدام کار، رفتار خوب با همسایه است؟|کمک‌کردن به او|سروصدا در شب|ریختن زباله جلوی خانه‌اش|بستن راه او
+اجتماعی|۱|کدام کار مزاحمت برای همسایه است؟|صدای بلند هنگام استراحت|سلام‌کردن|احوال‌پرسی|کمک در بردن وسایل
+اجتماعی|۱|اگر همسایه بیمار شود، چه کنیم؟|احوالش را بپرسیم و کمک کنیم|بی‌توجه باشیم|بلند بازی کنیم|در را محکم ببندیم
+اجتماعی|۱|پیامبر (ص) درباره‌ی همسایه به چه سفارش کرده‌اند؟|نیکی‌کردن|دوری‌کردن|بی‌خبری|سخت‌گیری
+اجتماعی|۱|زباله را کی بیرون بگذاریم؟|در ساعت مشخص جمع‌آوری|هر وقت خواستیم|نیمه‌شب|صبحِ چند روز قبل
+اجتماعی|۱|راه‌پله‌ی مشترک را چگونه نگه داریم؟|تمیز و باز|پر از وسایل|پر از زباله|تاریک و شلوغ
+اجتماعی|۱|همسایه‌ها خوب است از حالِ هم چگونه باشند؟|باخبر|بی‌خبر|ناراحت|دور
+`;
+// همه‌ی نقاشی‌های بازی (کار دست خودمان، با SVG)
+const INK='#14365c';
+function hoopoe(mood,w){const sad=mood=='sad';
+ return `<svg width="${w}" viewBox="0 0 140 140" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <g fill="#f29a3f">${[-62,-36,-10,16,42].map(a=>`<g transform="rotate(${sad?a*.4-25:a} 70 46)"><path d="M70 46C58 32 60 14 70 4C80 14 82 32 70 46Z"/><circle cx="70" cy="10" r="5" fill="${INK}"/></g>`).join('')}</g>
+ <path d="M42 108L14 128L46 126Z" fill="#14365c"/><path d="M58 124v12m-8 0h16M84 124v12m-8 0h16" fill="none"/>
+ <ellipse cx="70" cy="96" rx="34" ry="32" fill="#f7ad55"/><ellipse cx="76" cy="106" rx="20" ry="20" fill="#fff0d4" stroke="none"/>
+ <path d="M38 84C20 96 26 118 46 118C58 108 58 92 38 84Z" fill="#fffaf0"/><path d="M31 97L52 92M31 107L53 103" stroke-width="6"/>
+ <circle cx="72" cy="58" r="27" fill="#f7ad55"/>
+ <path d="M94 62Q120 66 134 ${sad?86:78}Q112 76 92 72Z" fill="#6b5a52"/>
+ ${mood=='happy'?`<path d="M62 54q6-9 12 0M82 54q6-9 12 0" fill="none"/>`:`<circle cx="68" cy="53" r="7" fill="#fff"/><circle cx="87" cy="53" r="7" fill="#fff"/><circle cx="70" cy="54" r="3.5" fill="${INK}"/><circle cx="88" cy="54" r="3.5" fill="${INK}"/>`}
+ <circle cx="60" cy="68" r="5" fill="#ff7f6e" stroke="none" opacity=".7"/>${typeof outfit=="function"?outfit():""}</svg>`}
+const STAR=on=>`<svg viewBox="0 0 40 38"><path d="M20 2l5.4 11 12 1.700-8.700 8.500 2 12L20 29.500 9.300 35l2-12L2.600 14.700l12-1.700Z" fill="${on?'#ffc52e':'#d5d0c4'}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const HEART=on=>`<svg viewBox="0 0 36 33"><path d="M18 30C-12 12 8-7 18 9C28-7 48 12 18 30Z" fill="${on?'#ff5a5f':'#0005'}" stroke="${INK}" stroke-width="3"/></svg>`;
+const CHEST=`<svg width="210" viewBox="0 0 200 170" stroke="${INK}" stroke-width="4" stroke-linejoin="round"><path d="M30 68L42 18Q100-4 158 18L170 68Z" fill="#a8612c"/><g fill="#ffc52e"><circle cx="62" cy="72" r="17"/><circle cx="96" cy="62" r="20"/><circle cx="134" cy="70" r="18"/><circle cx="112" cy="80" r="15"/><path d="M76 44l8-16 8 16-8 12Z" fill="#46d3e0"/><path d="M122 46l9-12 9 12-9 13Z" fill="#ff6b9a"/></g><rect x="26" y="76" width="148" height="82" rx="10" fill="#c07536"/><path d="M26 96h148M58 76v82M142 76v82" stroke="#ffc52e" stroke-width="9"/><rect x="84" y="86" width="32" height="34" rx="7" fill="#ffc52e"/><circle cx="100" cy="102" r="5" fill="${INK}"/></svg>`;
+function palm(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"><path d="M-4 0Q4-28-2-52L8-54Q15-26 7 0Z" fill="#a8703a"/><g fill="#35a85a"><path d="M3-53Q-20-74-40-52Q-18-58 3-50Z"/><path d="M3-53Q26-76 46-52Q24-58 3-50Z"/><path d="M3-52Q-8-86-30-80Q-10-72 2-50Z"/><path d="M3-52Q18-88 38-80Q18-72 5-50Z"/></g></g>`}
+function worldMap(levels,stars,fa){
+ const n=levels.length+1,gap=160,H=n*gap+40,pos=i=>[[280,200,110,200][i%4],90+i*gap];
+ let s=`<svg viewBox="0 0 390 ${H}">`;
+ for(let y=40;y<H;y+=90)for(const x of [(y*7)%300+10,(y*13)%280+60])s+=`<path class="wave" d="M${x} ${y}q9-9 18 0t18 0" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>`;
+ s+=`<path d="M${levels.concat(0).map((_,i)=>pos(i).join(' ')).join(' L')}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="2 18" stroke-linecap="round"/>`;
+ for(let i=0;i<n;i++){
+  const [x,y]=pos(i),last=i==levels.length,open=last?levels.every((_,j)=>stars[j]):i==0||!!stars[i-1],now=open&&!stars[i];
+  s+=`<g class="isle ${open?'':'lock'} ${now?'now':''}" data-i="${i}" role="button" transform="translate(${x} ${y})">
+  <ellipse cy="22" rx="78" ry="34" fill="#7fe3e0" opacity=".6"/><ellipse cy="14" rx="66" ry="30" fill="#ffe3a3" stroke="${INK}" stroke-width="3"/><ellipse cy="7" rx="48" ry="20" fill="#56c46a" stroke="${INK}" stroke-width="2.5"/>${palm(i%2?40:-40,10,.8)}
+  <g class="flag"><circle cy="-8" r="29" fill="${last?'#ff6b57':'#ffc52e'}" stroke="${INK}" stroke-width="4"/><text y="3" text-anchor="middle" font-size="30" font-weight="bold" fill="${INK}">${last?'🏆':open?fa(i+1):'🔒'}</text></g>
+  <rect x="-62" y="26" width="124" height="25" rx="12" fill="#fffaf0" stroke="${INK}" stroke-width="2.5"/><text y="44" text-anchor="middle" font-size="15" font-weight="bold" fill="${INK}" direction="rtl">${last?'گنج':(levels[i][0].d=='۰'?'':'درس '+levels[i][0].d+' ')+({syn:'مترادف',ant:'متضاد',quiz:''})[levels[i][0].k]}</text>
+  ${stars[i]?[0,1,2].map(k=>`<g transform="translate(${-33+k*23} -62) scale(.55)">${STAR(k<stars[i]).replace('<svg viewBox="0 0 40 38">','').replace('</svg>','')}</g>`).join(''):''}</g>`;
+ }
+ return s+'</svg>';
+}
+// سکه، فروشگاه هدهد و جزیره‌ی من
+const fn=n=>n.toLocaleString('fa-IR');
+let P={coins:0,own:[],wear:{},pos:{}};
+try{P=Object.assign(P,JSON.parse(localStorage.getItem('vazhe-p')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('vazhe-p',JSON.stringify(P))}catch(e){}};
+function earn(n){P.coins+=n;save()}
+const S_='stroke="#14365c" stroke-width="3" stroke-linejoin="round"';
+const WEAR={
+ crown:{n:'تاج طلایی',c:200,slot:'head',svg:`<path d="M52 36L48 8l14 13 10-18 10 18 14-13-4 28Z" fill="#ffc52e" ${S_}/>`},
+ pirate:{n:'کلاه دزد دریایی',c:120,slot:'head',svg:`<path d="M40 38Q72-12 106 38Q74 26 40 38Z" fill="#2b2b3a" ${S_}/><circle cx="73" cy="20" r="6" fill="#fff"/>`},
+ wizard:{n:'کلاه جادوگر',c:150,slot:'head',svg:`<path d="M46 38L76-2l24 40Q72 26 46 38Z" fill="#7b4fd0" ${S_}/><circle cx="74" cy="20" r="4" fill="#ffe066"/>`},
+ glasses:{n:'عینک',c:60,slot:'eyes',svg:`<g fill="none" ${S_}><circle cx="68" cy="54" r="11"/><circle cx="91" cy="54" r="10"/><path d="M79 53h2M57 52L46 49"/></g>`},
+ scarf:{n:'شال قرمز',c:80,slot:'neck',svg:`<path d="M46 77Q70 92 98 76l2 10Q72 102 45 88Z" fill="#e5484d" ${S_}/><path d="M50 87l-8 26 14 2 6-24Z" fill="#e5484d" ${S_}/>`},
+};
+const outfit=()=>Object.values(P.wear).map(k=>WEAR[k]?WEAR[k].svg:'').join('');
+const g_=b=>`<g ${S_}>${b}</g>`;
+const DECO={
+ hut:{n:'کلبه',c:100,s:g_('<path d="M-24 0v-22h48V0Z" fill="#c98f4b"/><path d="M-32-20L0-46l32 26Z" fill="#e2b04a"/><path d="M-7 0v-14H7V0Z" fill="#6b3f1d"/>')},
+ house:{n:'خانه',c:300,need:'hut',s:g_('<path d="M-32 0v-34h64V0Z" fill="#fff0d4"/><path d="M-40-32L0-62l40 30Z" fill="#e5484d"/><path d="M-8 0v-18H8V0Z" fill="#8a5a2b"/><path d="M-26-26h13v12h-13ZM13-26h13v12H13Z" fill="#8fdcff"/>')},
+ palace:{n:'قصر',c:800,need:'house',s:g_('<path d="M-44 0v-48h18V0ZM26 0v-48h18V0ZM-26 0v-36h52V0Z" fill="#ffe3a3"/><path d="M-48-48l13-24 13 24ZM22-48l13-24 13 24Z" fill="#7b4fd0"/><path d="M-20-36Q0-72 20-36Z" fill="#1fb5c4"/><path d="M-9 0v-16q9-12 18 0V0Z" fill="#8a5a2b"/>')},
+ tree:{n:'درخت نخل',c:50,s:palm(0,0,1)},
+ pond:{n:'حوض',c:120,s:g_('<ellipse cy="-6" rx="30" ry="13" fill="#46d3e0"/><path d="M0-8v-22m0 0q-14 2-14 14m14-14q14 2 14 14" fill="none"/>')},
+ swing:{n:'تاب',c:150,s:g_('<path d="M-24 0L-14-48h28L24 0M-6-48v28M6-48v28" fill="none"/><path d="M-10-20h20v5h-20Z" fill="#e5484d"/>')},
+ flag:{n:'پرچم',c:40,s:g_('<path d="M0 0v-50" fill="none"/><path d="M0-50h30l-8 10 8 10H0Z" fill="#35a85a"/>')},
+ // جایزه‌ی درس‌ها: خریدنی نیستند
+ telescope:{n:'تلسکوپ',gift:'علوم',s:g_('<path d="M-22-36l40-16 6 13-40 16Z" fill="#7b4fd0"/><path d="M-4-30L-16 0M-4-30L12 0" fill="none"/>')},
+ abacus:{n:'چرتکه',gift:'ریاضی',s:g_('<path d="M-24 0v-38h48V0Z" fill="#c98f4b"/><path d="M-24-26h48M-24-13h48" fill="none"/><g fill="#e5484d"><circle cx="-12" cy="-26" r="5"/><circle cx="-1" cy="-26" r="5"/><circle cx="9" cy="-13" r="5"/></g>')},
+ mailbox:{n:'صندوق پست',gift:'اجتماعی',s:g_('<path d="M0 0v-20" fill="none"/><path d="M-18-20v-14q0-12 18-12t18 12v14Z" fill="#ffc52e"/><path d="M-8-32H8" fill="none"/>')},
+ book:{n:'کتاب بزرگ',gift:'فارسی',s:g_('<path d="M0-6Q-16-18-30-10v-28q14-8 30 4q16-12 30-4v28Q16-18 0-6Z" fill="#fff"/><path d="M0-34V-6" fill="none"/>')},
+};
+const SPOTS={hut:[100,190],house:[190,180],palace:[190,180],tree:[60,240],pond:[260,250],swing:[130,270],flag:[300,200],telescope:[210,290],abacus:[90,300],mailbox:[280,300],book:[160,230]};
+const coinBar=()=>`<span class="pill">🪙 ${fn(P.coins)}</span>`;
+function shop(back){
+ app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="home">خانه</button>${coinBar()}</div><h2 class="title">فروشگاه هدهد</h2><div class="guide">${hoopoe('idle',170)}</div><div class="opts">${Object.entries(WEAR).map(([k,w])=>{const own=P.own.includes(k),on=P.wear[w.slot]==k;return `<button data-k="${k}" class="${on?'ok':''}" ${!own&&P.coins<w.c?'disabled':''}><svg width="60" viewBox="30 -8 90 125">${w.svg}</svg>${w.n}<small>${on?'پوشیده':own?'بپوش':'🪙 '+fn(w.c)}</small></button>`}).join('')}</div></div>`;
+ document.getElementById('home').onclick=back;
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,w=WEAR[k];
+  if(!P.own.includes(k)){P.coins-=w.c;P.own.push(k);P.wear[w.slot]=k;beep([660,880,1100])}else if(P.wear[w.slot]==k)delete P.wear[w.slot];else P.wear[w.slot]=k;
+  save();shop(back)});
+}
+let moving=null;
+function island(back){
+ const has=k=>P.own.includes(k),top=has('palace')?'palace':has('house')?'house':'hut';
+ const shown=Object.keys(DECO).filter(k=>has(k)&&(!['hut','house','palace'].includes(k)||k==top)).map(k=>[k,P.pos[k]||SPOTS[k]]).sort((a,b)=>a[1][1]-b[1][1]);
+ app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="home">خانه</button>${coinBar()}</div><h2 class="title">جزیره‌ی من</h2><p class="hint">${moving?'حالا روی جزیره بزن تا «'+DECO[moving].n+'» آنجا برود':'برای جابه‌جایی، روی یک وسیله بزن'}</p>
+ <svg id="land" width="100%" viewBox="0 0 360 340"><ellipse cx="180" cy="240" rx="175" ry="110" fill="#7fe3e0" opacity=".6"/><ellipse cx="180" cy="232" rx="160" ry="98" fill="#ffe3a3" stroke="#14365c" stroke-width="4"/><ellipse cx="180" cy="220" rx="138" ry="80" fill="#56c46a" stroke="#14365c" stroke-width="3"/>${shown.map(([k,[x,y]])=>`<g data-m="${k}" transform="translate(${x} ${y})"><rect x="-30" y="-55" width="60" height="55" fill="transparent" stroke="none"/>${DECO[k].s}</g>`).join('')}</svg>
+ <div class="opts">${Object.entries(DECO).map(([k,d])=>{const own=has(k),locked=!own&&(d.gift||P.coins<d.c||(d.need&&!has(d.need)));return `<button data-k="${k}" class="${own?'ok':''}" ${locked||own?'disabled':''}><svg width="70" viewBox="-50 -76 100 82">${d.s}</svg>${d.n}<small>${own?'داری':d.gift?'جایزه‌ی '+d.gift:(d.need&&!has(d.need)?'اول '+DECO[d.need].n:'🪙 '+fn(d.c))}</small></button>`}).join('')}</div></div>`;
+ document.getElementById('home').onclick=()=>{moving=null;back()};
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;P.coins-=DECO[k].c;P.own.push(k);save();beep([660,880,1100]);island(back)});
+ const land=document.getElementById('land');
+ land.onclick=e=>{const g=e.target.closest('[data-m]');
+  if(moving){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(land.getScreenCTM().inverse());
+   // فقط روی چمن
+   let dx=(p.x-180)/130,dy=(p.y-220)/74,l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}
+   P.pos[moving]=[Math.round(180+dx*130),Math.round(220+dy*74)];moving=null;save();island(back)}
+  else if(g){moving=g.dataset.m;island(back)}};
+}
+const ALL=WORDS.trim().split('\n').map(l=>{const[d,t,q,a]=l.split('|').map(x=>x.trim());return{d,q,a,k:t=='متضاد'?'ant':'syn'}});
+const syn=ALL.filter(x=>x.k=='syn'),ant=ALL.filter(x=>x.k=='ant');
+// مرحله‌ها به ترتیب درس‌ها؛ هر درس، اول مترادف و بعد متضاد
+const num=d=>+d.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+const fa_d=d=>d;
+const QS=QUIZ.trim().split('\n').map(l=>{const[b,d,q,a,...w]=l.split('|');return{b,d,q,a,w,k:'quiz'}});
+const SUBJECTS=['فارسی','علوم','ریاضی','اجتماعی'];
+function levelsOf(sub){
+ const out=[],src=sub=='فارسی'?ALL:QS.filter(x=>x.b==sub);
+ [...new Set(src.map(x=>x.d))].sort((a,b)=>num(a)-num(b)).forEach(d=>['syn','ant','quiz'].forEach(k=>{
+  const l=src.filter(x=>x.d==d&&x.k==k),parts=Math.ceil(l.length/8);
+  for(let i=0;i<parts;i++)out.push(l.slice(Math.floor(i*l.length/parts),Math.floor((i+1)*l.length/parts)));
+ }));
+ return out;
+}
+let subject=SUBJECTS[0],LEVELS,stars;
+const key=l=>l[0].d+l[0].k+l[0].q;
+let saved={};try{saved=JSON.parse(localStorage.getItem('vazhe2')||'{}')}catch(e){}
+function choose(sub){subject=sub;LEVELS=levelsOf(sub);stars=LEVELS.map(l=>saved[key(l)]||0)}
+choose(subject);
+const app=document.getElementById('app'),mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+let ac;
+function beep(notes){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+function party(){for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=`hsl(${Math.random()*360},90%,60%)`;c.style.animationDelay=Math.random()+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
+const fa=n=>n.toLocaleString('fa-IR');
+const ICON={'فارسی':'📖','علوم':'🔬','ریاضی':'🔢','اجتماعی':'🤝'};
+function home(){
+ app.innerHTML=`<div class="play"><div class="top"><span></span>${coinBar()}</div><h1 class="logo">جزیره‌ی دانایی</h1><div class="guide">${hoopoe('idle',160)}</div><p class="hint">امروز کدام جزیره؟</p><div class="opts">${SUBJECTS.map(s=>{const l=levelsOf(s),got=l.reduce((t,x)=>t+(saved[key(x)]||0),0);return `<button data-s="${s}"><b>${ICON[s]}</b>${s}<small>⭐ ${fa(got)} از ${fa(l.length*3)}</small></button>`}).join('')}</div><div class="opts menu"><button id="shop">👒 فروشگاه هدهد</button><button id="isle">🏝️ جزیره‌ی من</button></div></div>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{choose(b.dataset.s);map()});
+ document.getElementById('shop').onclick=()=>shop(home);
+ document.getElementById('isle').onclick=()=>island(home);
+ scrollTo(0,0);
+}
+function map(){
+ choose(subject);
+ app.innerHTML=`<header class="hero"><div class="top"><button class="pill" id="home">خانه</button>${coinBar()}</div><h1>${subject}</h1></header><div class="map">${worldMap(LEVELS,stars,fa)}</div>`;
+ document.getElementById('home').onclick=home;
+ app.querySelectorAll('.isle:not(.lock)').forEach(b=>b.onclick=()=>+b.dataset.i<LEVELS.length?play(+b.dataset.i):prize());
+ scrollTo(0,0);const now=app.querySelector('.isle.now');if(now&&stars[0])now.scrollIntoView({block:'center'});
+}
+function play(n){
+ const list=mix(LEVELS[n]),kind=list[0].k,pool=kind=='syn'?syn:kind=='ant'?ant:[];
+ let i=0,lives=3,wrong=0;
+ function ask(){
+  const it=list[i];
+  // گزینه‌ی غلط نباید خودش جواب درست دیگری باشد
+  const good=new Set([it.a,it.q,...pool.filter(p=>p.q==it.q).map(p=>p.a),...pool.filter(p=>p.a==it.a).map(p=>p.q)]);
+  if(it.a=='سخت'||it.a=='آسان')good.add('سختی');
+  if(['خوشحال','شادی‌آور'].includes(it.a))['شاد','خوشحال','شادی‌آور'].forEach(w=>good.add(w));
+  const others=it.w?it.w:mix([...new Set(pool.map(p=>p.a))].filter(a=>!good.has(a))).slice(0,3);
+  app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="back">نقشه</button><span class="pill coins">🪙 ${fn(P.coins)}</span><div class="lives" aria-label="جان">${[0,1,2].map(k=>HEART(k<lives)).join('')}</div></div><div class="dots">${list.slice(0,LEVELS[n].length).map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}</div><div class="sign"><span class="${kind=='ant'?'ant':''}">${kind=='syn'?'هم‌معنیِ':kind=='ant'?'مخالفِ':subject+'، درس '+it.d}</span><div class="word ${kind=='quiz'?'ask':''}">${it.q}</div></div><div class="guide">${hoopoe('idle',130)}</div><div class="opts">${mix([it.a,...others]).map(o=>`<button>${o}</button>`).join('')}</div></div>`;
+  scrollTo(0,0);
+  document.getElementById('back').onclick=()=>{n=-1;map()};
+  const bs=[...app.querySelectorAll('.opts button')];
+  bs.forEach(b=>b.onclick=()=>{
+   bs.forEach(x=>x.disabled=true);
+   const ok=b.textContent==it.a;
+   b.classList.add(ok?'ok':'no');app.querySelector('.guide').innerHTML=hoopoe(ok?'happy':'sad',130);
+   if(ok){beep([660,880]);i++;earn(10);app.querySelector('.coins').textContent='🪙 '+fn(P.coins)}else{beep([200,150]);lives--;wrong++;bs.find(x=>x.textContent==it.a).classList.add('ok');list.push(list.splice(i,1)[0])}
+   setTimeout(()=>{if(n<0)return;if(!lives)end(false);else if(i>=list.length)end(true);else ask()},ok?700:1600);
+  });
+ }
+ function end(win){
+  const s=win?Math.max(1,3-wrong):0;
+  if(win){stars[n]=Math.max(s,stars[n]||0);try{saved[key(LEVELS[n])]=stars[n];localStorage.setItem('vazhe2',JSON.stringify(saved))}catch(e){}if(!wrong)earn(50);for(const[k,d]of Object.entries(DECO))if(d.gift==subject&&LEVELS.every((_,j)=>stars[j])&&!P.own.includes(k)){P.own.push(k);save()}party();beep([523,659,784,1046])}
+  app.innerHTML=`<div class="end">${hoopoe(win?'happy':'sad',170)}<h2>${win?'آفرین! به ساحل رسیدی':'دوباره امتحان کن، می‌توانی!'}</h2><div class="stars">${[0,1,2].map(k=>STAR(k<s)).join('')}</div>${win&&!wrong?'<p>🪙 '+fn(50)+' سکه‌ی جایزه برای بازیِ بی‌اشتباه!</p>':''}<button class="big" id="go">${win?'برو به نقشه':'از اول'}</button></div>`;
+  document.getElementById('go').onclick=()=>win?map():play(n);
+ }
+ ask();
+}
+function prize(){party();beep([523,659,784,1046,784,1046]);scrollTo(0,0);app.innerHTML=`<div class="end">${CHEST}<h2>گنج واژه‌ها مال توست!</h2>${hoopoe('happy',110)}<p>همه‌ی جزیره‌ها را فتح کردی</p><button class="big" id="go">برگشت به نقشه</button></div>`;document.getElementById('go').onclick=map}
+home();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
