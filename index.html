@@ -109,6 +109,8 @@ body{background:linear-gradient(#4a3fb0,#b765b8 45%,#ffab9a 72%,#ffd59a) fixed}
 .ans10{background:#fffaf0;border-radius:16px;padding:10px;margin:12px 0;font-weight:bold}
 .rep{background:#fffaf0;border-radius:18px;padding:14px;text-align:right;margin-bottom:70px}.rep p{border-bottom:1px solid #0002;padding:6px 0}
 .half10{display:block;margin:12px auto 60px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}.tiles button{background:#fffaf0;border-radius:14px;min-width:54px;padding:8px;font-size:28px;box-shadow:0 5px 0 #0004}.tiles button:disabled{opacity:.3}
+.big10{font-size:30px}.big10 small{font-size:15px}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="جزیره‌ی دانایی"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1594b4"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.webmanifest"><style>#app{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{-webkit-user-select:none;user-select:none;touch-action:manipulation}</style></head>
 <body><main id="app"></main><script>// مخزن کلمات: درس|نوع|کلمه|جواب
 // درس ۰ یعنی «تمرین عمومی». نوع: مترادف، متضاد یا هم‌خانواده
@@ -1294,7 +1296,7 @@ const MEL=[659,0,784,880,988,0,880,784,659,784,880,0,1175,988,880,0,523,659,784,
 let noiseBuf;
 function hiss(d,vol,freq){if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
  const s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=noiseBuf;h.type='highpass';h.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(ac.destination);s.start(t);s.stop(t+d)}
-setInterval(()=>{if(P.mute||!ac||document.hidden||!document.querySelector('#app .play,#app .map')||document.querySelector('.tale'))return;
+setInterval(()=>{if(P.mute||!ac||document.hidden||!document.querySelector('#app .play,#app .map')||document.querySelector('.tale,.tiles'))return;
  const i=beat++%32,q=!document.querySelector('.map')&&document.querySelector('.lives'),v=q?.45:1,boss=document.querySelector('.foe');
  if(i%4==0)tone(150,0,.16,'sine',.2*v,45);
  if(i%8==4)hiss(.12,.07*v,1500);
@@ -1726,4 +1728,40 @@ map=function(){
  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};on('ls',lessonList);on('mt',()=>matchGame(subject));on('sp',()=>speed(subject));
 };
 home();
+// ورژن ۱۱: املا. کلمه‌ها هنوز با کتاب فارسی چهارم تطبیق داده نشده‌اند
+const SPELL=[["ز ذ ض ظ", "زذضظ", [["اجازه", 3, "با اجازه‌ی معلم وارد شدم.", "e1"], ["زمستان", 0, "زمستان هوا سرد است.", "e2"], ["گذشته", 1, "هفته‌ی گذشته باران آمد.", "e3"], ["لذت", 1, "از خواندن کتاب لذت بردم.", "e4"], ["غذا", 1, "مادر غذا پخت.", "e5"], ["ضرر", 0, "دود به بدن ضرر دارد.", "e6"], ["حاضر", 2, "صبحانه حاضر است.", "e7"], ["حضور", 1, "معلم حضور و غیاب کرد.", "e8"], ["ظهر", 0, "ظهر ناهار می‌خوریم.", "e9"], ["نظم", 1, "نظم کلاس مهم است.", "e10"], ["منتظر", 3, "منتظر اتوبوس هستم.", "e11"]]], ["س ث ص", "سثص", [["صبح", 0, "صبح زود بیدار شدم.", "e12"], ["صندلی", 0, "روی صندلی نشستم.", "e13"], ["فصل", 1, "بهار فصل زیبایی است.", "e14"], ["صابون", 0, "دست را با صابون بشوی.", "e15"], ["مثال", 1, "معلم یک مثال زد.", "e16"], ["ثانیه", 0, "هر دقیقه شصت ثانیه است.", "e17"], ["اثر", 1, "این اثر تاریخی است.", "e18"], ["ستاره", 0, "شب ستاره‌ها می‌درخشند.", "e19"], ["درس", 2, "امروز درس تازه داریم.", "e20"]]], ["ت ط", "تط", [["طلا", 0, "گوشواره از طلا است.", "e21"], ["طوطی", 0, "طوطی حرف می‌زند.", "e22"], ["خطر", 1, "آتش خطر دارد.", "e23"], ["طبیعت", 0, "طبیعت را پاک نگه داریم.", "e24"], ["طناب", 0, "با طناب بازی کردیم.", "e25"], ["تابستان", 0, "تابستان مدرسه تعطیل است.", "e26"], ["دفتر", 2, "در دفتر می‌نویسم.", "e27"], ["توپ", 0, "توپ در حیاط است.", "e28"]]], ["ح ه", "حه", [["حیاط", 0, "در حیاط بازی کردیم.", "e29"], ["حیوان", 0, "اسب حیوان مفیدی است.", "e30"], ["حلوا", 0, "مادربزرگ حلوا پخت.", "e31"], ["صبحانه", 2, "صبحانه خیلی مهم است.", "e32"], ["هوا", 0, "هوای امروز خوب است.", "e33"], ["شهر", 1, "شهر ما بزرگ است.", "e34"], ["بهار", 1, "در بهار گل‌ها باز می‌شوند.", "e35"], ["ماه", 2, "ماه در آسمان است.", "e36"]]], ["غ ق", "غق", [["قاشق", 0, "سوپ را با قاشق می‌خورم.", "e37"], ["قلم", 0, "با قلم می‌نویسم.", "e38"], ["قورباغه", 0, "قورباغه در برکه است.", "e39"], ["اتاق", 3, "اتاقم را مرتب کردم.", "e40"], ["باغ", 2, "در باغ سیب چیدیم.", "e41"], ["مرغ", 2, "مرغ تخم گذاشت.", "e42"], ["چراغ", 3, "چراغ را خاموش کن.", "e43"], ["غروب", 0, "غروب آسمان سرخ شد.", "e44"]]], ["ع ا ء", "عاء", [["علم", 0, "علم مانند چراغ است.", "e45"], ["عینک", 0, "پدربزرگ عینک می‌زند.", "e46"], ["ساعت", 2, "ساعت هشت است.", "e47"], ["جمعه", 2, "جمعه تعطیل است.", "e48"], ["تعطیل", 1, "فردا مدرسه تعطیل است.", "e49"], ["عسل", 0, "عسل شیرین است.", "e50"], ["انار", 0, "انار میوه‌ی پاییز است.", "e51"], ["مسئله", 2, "مسئله‌ی ریاضی را حل کردم.", "e52"]]], ["واوِ خوانده‌نشده", "واه", [["خواهر", 1, "خواهرم نقاشی می‌کشد.", "e53"], ["خواب", 1, "شب زود خواب رفتم.", "e54"], ["خواندن", 1, "خواندن کتاب شیرین است.", "e55"], ["خواهش", 1, "خواهش می‌کنم بفرمایید.", "e56"], ["استخوان", 4, "شیر برای استخوان خوب است.", "e57"], ["خواستم", 1, "از مادر آب خواستم.", "e58"]]]];
+
+const gap=(w,i)=>w.slice(0,i)+'ـــ'+w.slice(i+1);
+function spellMenu(){
+ screen10('املا ✍️',`<div class="guide">${hero('idle',130)}</div><p class="hint">کدام حرف‌ها را تمرین کنیم؟</p><div class="list10">${SPELL.map((g,i)=>`<button data-g="${i}">${g[0]}</button>`).join('')}</div>`,map);
+ $$('[data-g]').forEach(b=>b.onclick=()=>spellRound(+b.dataset.g));
+}
+function spellRound(g){
+ const[name,letters,items]=SPELL[g],list=mix(items).slice(0,8);let i=0,right=0,player;
+ const next=()=>{
+  if(i>=list.length){party();sfx('win');screen10('آفرین!',`<div class="guide">${hero('happy',150)}</div><p class="hint">${fa(right)} از ${fa(list.length)} درست</p>`,spellMenu);return}
+  const[w,p,s,v]=list[i],build=i%2==1,blank=s.split(w).join('ـــــ');
+  const it={k:'spell',d:name,q:gap(w,p)+' ('+blank+')',a:w[p],w:[...letters].filter(c=>c!=w[p])};
+  const play=()=>{if(P.mute)return;player&&player.pause();player=new Audio('voices/'+v+'.mp3');player.play().catch(()=>{})};
+  const done=ok=>{record(it,ok,'املا');if(ok){right++;earn(10);sfx('ok')}else sfx('bad');
+   app.querySelector('.play').insertAdjacentHTML('beforeend',`<div class="ans10 big10">${ok?'✅':'شکل درست:'} ${w}<br><small>${s}</small></div><button class="big" id="nx">فهمیدم</button>`);
+   const n=document.getElementById('nx');n.onclick=()=>{player&&player.pause();i++;next()};n.scrollIntoView({block:'nearest'})};
+  const head=fa(i+1)+' از '+fa(list.length);
+  if(!build){
+   screen10('حرف گمشده '+head,`<div class="sign"><div class="word">${gap(w,p)}</div></div><p class="ans10">${blank}</p><div class="opts">${mix([...letters]).map(c=>`<button>${c}</button>`).join('')}</div>`,spellMenu);
+   $$('.opts button').forEach(b=>b.onclick=()=>{$$('.opts button').forEach(x=>{x.disabled=true;if(x.textContent==w[p])x.classList.add('ok')});const ok=b.textContent==w[p];if(!ok)b.classList.add('no');done(ok)});
+  }else{
+   screen10('دیکته‌ی جادویی '+head,`<div class="bar10"><button class="pill" id="hear">🔊 بشنو</button><button class="pill" id="peek">👀 یک لحظه ببین</button></div><p class="ans10">${blank}</p><div class="ans10 big10" id="built">&nbsp;</div><div class="tiles">${mix([...w,...mix([...letters].filter(c=>!w.includes(c))).slice(0,2)]).map(c=>`<button>${c}</button>`).join('')}</div><div class="bar10"><button class="pill" id="del">⌫ پاک کن</button><button class="pill" id="chk">✔ تمام</button></div>`,spellMenu);
+   const stack=[],el=document.getElementById('built'),show=()=>el.textContent=stack.map(b=>b.textContent).join('')||'\u00a0';
+   $$('.tiles button').forEach(b=>b.onclick=()=>{b.disabled=true;stack.push(b);show()});
+   document.getElementById('del').onclick=()=>{const b=stack.pop();if(b)b.disabled=false;show()};
+   document.getElementById('hear').onclick=play;
+   document.getElementById('peek').onclick=()=>{el.textContent=w;setTimeout(show,1500)};
+   document.getElementById('chk').onclick=()=>{if(!stack.length)return;const ok=el.textContent==w;$$('.tiles button,#del,#chk,#peek').forEach(x=>x.disabled=true);done(ok)};
+   play();
+  }
+ };next();
+}
+const map10=map;
+map=function(){map10();if(subject=='فارسی'){const bar=app.querySelector('.bar10');bar.insertAdjacentHTML('beforeend','<button class="pill" id="sl">✍️ املا</button>');document.getElementById('sl').onclick=spellMenu}};
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
