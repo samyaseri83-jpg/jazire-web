@@ -111,8 +111,25 @@ body{background:linear-gradient(#4a3fb0,#b765b8 45%,#ffab9a 72%,#ffd59a) fixed}
 .half10{display:block;margin:12px auto 60px}
 .tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}.tiles button{background:#fffaf0;border-radius:14px;min-width:54px;padding:8px;font-size:28px;box-shadow:0 5px 0 #0004}.tiles button:disabled{opacity:.3}
 .big10{font-size:30px}.big10 small{font-size:15px}
-</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="جزیره‌ی دانایی"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1594b4"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.webmanifest"><style>#app{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{-webkit-user-select:none;user-select:none;touch-action:manipulation}</style></head>
-<body><main id="app"></main><script>// مخزن کلمات: درس|نوع|کلمه|جواب
+/* ورژن ۱۳ */
+.opts{padding:0 8px}
+#mute{position:absolute;top:8px;bottom:auto;left:50%;transform:translateX(-50%);width:40px;height:40px;font-size:18px}
+.rank13{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;background:#fffaf0;border:2px solid #14365c;border-radius:16px;padding:8px 12px;margin:6px 8px;align-items:center}
+.rank13 span{text-align:left;font-size:13px}.rank13 i{grid-column:1/-1;height:10px;background:#0002;border-radius:9px;overflow:hidden}.rank13 u{display:block;height:100%;background:#35a85a}
+.isl13,.big13,.dock13{display:grid;gap:12px;padding:0 8px;margin-top:12px}
+.isl13{grid-template-columns:1fr 1fr 1fr}.big13{grid-template-columns:1fr 1fr}.dock13{grid-template-columns:repeat(4,1fr);gap:8px}
+.isl13 button,.big13 button,.dock13 button{font-family:inherit;color:#14365c;border:3px solid #14365c;border-radius:20px;box-shadow:0 5px 0 #14365c;background:linear-gradient(#fffdf2,#ffdf9c);padding:8px 2px;font-size:17px}
+.big13 button{background:linear-gradient(#fff,#d8c6ff);font-size:19px;padding:12px 4px}
+.dock13 button{font-size:12px;border-width:2px;border-radius:14px;background:#fffaf0}
+.isl13 b,.dock13 b{display:block;font-size:30px}.dock13 b{font-size:24px}.isl13 small,.big13 small{display:block;font-size:12px}
+.rp13{display:block;margin:16px auto 30px;background:#fffaf0cc;border:0;border-radius:14px;padding:6px 14px;font-family:inherit}
+.cards13{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 8px 40px}
+.cards13 div{background:#fffaf0;border:4px solid #8a9bb0;border-radius:18px;padding:10px;text-align:center}
+.cards13 .r1{border-color:#2f8fd0}.cards13 .r2{border-color:#e7a91f;background:#fff4c8}.cards13 .no13{opacity:.55}
+.cards13 em{font-style:normal;font-size:40px;display:block}.cards13 p{font-size:13px;margin:4px 0}
+.cert13{background:#fff4c8;border:5px double #b98325;margin:10px;padding:14px;text-align:center;font-size:20px}
+.tower13{max-height:330px}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="جزیره‌ی دانایی"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1594b4"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.webmanifest"><style>#app{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{-webkit-user-select:none;user-select:none;touch-action:manipulation}</style></head><body><main id="app"></main><script>// مخزن کلمات: درس|نوع|کلمه|جواب
 // درس ۰ یعنی «تمرین عمومی». نوع: مترادف، متضاد یا هم‌خانواده
 const WORDS = `
 ۰|مترادف|دشوار|سخت
@@ -516,7 +533,7 @@ const QUIZ = `
 ریاضی|۳|⁦۲۵ × ۴۰⁩ چند می‌شود؟|۱۰۰۰|۱۰۱۰|۹۹۰|۱۰۲۵
 ریاضی|۳|⁦۱۰۰ ÷ ۴⁩ چند می‌شود؟|۲۵|۲۶|۲۴|۳۵
 ریاضی|۳|باقی‌مانده‌ی تقسیمِ ۲۶۳ بر ۸ چیست؟|۷|۰|۱|۲
-ریاضی|۳|⁦۷۰ × ۴۰⁩ چند می‌شود؟|۲۸۰۰|۲۸۱۰|۲۷۹۰|۲۸۷۰
+ریاضی|۳|⁦۷۰ × ۴۰⁩ چند می‌شود؟|۲۸۰۰|۲۸۰|۱۱۰|۲۱۰۰
 ریاضی|۳|⁦۵۵۸ ÷ ۹⁩ چند می‌شود؟|۶۲|۶۳|۶۱|۷۲
 ریاضی|۳|باقی‌مانده‌ی تقسیمِ ۱۱۰ بر ۴ چیست؟|۲|۰|۱|۳
 ریاضی|۳|⁦۷۳ × ۳۱⁩ چند می‌شود؟|۲۲۶۳|۲۲۷۳|۲۲۵۳|۲۳۳۶
@@ -823,7 +840,7 @@ const QUIZ = `
 اجتماعی|۹|با بزرگ‌شدن روستاها چه به وجود آمد؟|شهر|دریا|کویر|کوه
 اجتماعی|۹|در شهرهای نخستین مردم چه داشتند؟|شغل‌های گوناگون|فقط یک شغل|خودرو|اینترنت
 اجتماعی|۹|برای ثبت حساب‌ها چه چیزی پدید آمد؟|خط و نوشتن|تلویزیون|دوربین|رایانه
-اجتماعی|۱۰|چه کسی با حفاری آثار کهن را پیدا و بررسی می‌کند؟|باستان‌شناس|خلبان|دهیار|نانوا
+اجتماعی|۱۰|چه کسی با حفاری آثار کهن را پیدا و بررسی می‌کند؟|باستان‌شناس|تاریخ‌نویس|جغرافی‌دان|موزه‌دار
 اجتماعی|۱۰|کسی که درباره‌ی گذشته تحقیق می‌کند و می‌نویسد کیست؟|مورخ|جغرافی‌دان|هواشناس|مهندس
 اجتماعی|۱۰|آثار کهن را در کجا نگه می‌دارند؟|موزه|انبار خانه|بازار|پارک
 اجتماعی|۱۰|موزه‌ی ایران باستان در کدام شهر است؟|تهران|شیراز|همدان|یزد
@@ -921,7 +938,7 @@ const QUIZ = `
 اجتماعی|۱۸|کدام گیاه در ناحیه‌ی خشک می‌روید؟|گز|راش|افرا|برنج
 اجتماعی|۱۸|مژه‌های بلند شتر به چه کار می‌آید؟|محافظت چشم از شن|شنا کردن|شنیدن بهتر|راه رفتن
 اجتماعی|۱۸|کف پای پهن شتر به او چه کمکی می‌کند؟|در شن فرو نرود|از درخت بالا برود|تند شنا کند|زمین را بکَند
-اجتماعی|۱۸|شتر در کوهانش چه ذخیره می‌کند؟|غذا|هوا|شن|نمک
+اجتماعی|۱۸|شتر در کوهانش چه ذخیره می‌کند؟|چربی (ذخیره‌ی غذا)|هوا|شن|نمک
 اجتماعی|۱۸|جنگل‌های دامنه‌ی زاگرس بیشتر چه درختی دارند؟|بلوط|نخل|راش|گز
 اجتماعی|۱۸|درختان راش و افرا در کجا فراوان‌اند؟|جنگل‌های خزری|دشت لوت|سواحل جنوب|کویر مرکزی
 اجتماعی|۱۹|گیاهان و جانوران نسبت به هم چگونه‌اند؟|به هم وابسته‌اند|به هم کاری ندارند|همه دشمن‌اند|جدا زندگی می‌کنند
@@ -990,7 +1007,7 @@ const QUIZ = `
 علوم|۲|کدام نبات زودتر در آب حل می‌شود؟|پودر نبات|شاخه نبات|خرده نبات|همه با هم
 علوم|۲|شکر در کدام آب سریع‌تر حل می‌شود؟|آب داغ|آب سرد|آب نیم‌گرم|آب یخ
 علوم|۲|برای جدا کردن ماسه از آب‌نمک از چه استفاده می‌کنیم؟|کاغذ صافی|آهنربا|زمان‌سنج|هاون
-علوم|۲|وقتی آب‌نمک را صاف می‌کنیم، چه چیزی روی صافی می‌ماند؟|ماسه‌ای که در آن بوده|نمک حل‌شده|آب|هیچ‌کدام از مواد
+علوم|۲|آب‌نمکی را که ماسه دارد صاف می‌کنیم. چه چیزی روی صافی می‌ماند؟|ماسه|نمک حل‌شده|آب|هیچ‌چیز
 علوم|۲|با کدام روش نمک را از آب جدا می‌کنیم؟|تبخیر|صاف کردن|غربال کردن|آهنربا
 علوم|۲|برای جدا کردن سبوس از آرد چه مناسب است؟|الک|آهنربا|تبخیر|قیف خالی
 علوم|۲|در ساختمان‌سازی شن و ماسه را با چه جدا می‌کنند؟|سرند|کاغذ صافی|پارچه‌ی نازک|آبکش
@@ -1176,7 +1193,7 @@ const QUIZ = `
 علوم|۱۳|کاکتوس چرا در بیابان دوام می‌آورد؟|آب ذخیره می‌کند|برگ پهن دارد|همیشه در برف است|راه می‌رود
 علوم|۱۳|موهای بلند خرس قطبی چه فایده‌ای دارد؟|گرم نگه‌داشتن|پرواز|شنیدن|غذاسازی
 علوم|۱۳|پرده‌ی بین انگشتان اردک برای چیست؟|شنا کردن|کندن خاک|بالا رفتن از درخت|پرواز بلند
-علوم|۱۳|آلوده‌کردن رود به چه آسیب می‌زند؟|جانداران آب|ستاره‌ها|کانی‌های ماه|باد
+علوم|۱۳|آلوده‌کردن رود به چه آسیب می‌زند؟|جانداران آب|عقاب کوهستان|شتر کویر|درختان دوردست
 `;
 // همه‌ی نقاشی‌های بازی (کار دست خودمان، با SVG)
 const INK='#14365c';
@@ -1268,8 +1285,8 @@ function island(back){
 }
 // ورژن ۵: انتخاب شخصیت، صدا و انیمیشن
 const UNI={white:['#ffffff','سفید'],pink:['#ffc4e1','صورتی'],purple:['#d9c2ff','بنفش']};
-const hero=(mood,w)=>`<div class="hero-c ${mood}">${P.hero=='uni'?unicorn(mood,w):hoopoe(mood,w)}</div>`;
-const heroName=()=>P.hero=='uni'?'یونیکورن':'هدهد';
+const hero=(mood,w)=>`<div class="hero-c ${mood}">${P.hero=='uni'?unicorn(mood,w):P.hero=='blk'?blocky(mood,w):hoopoe(mood,w)}</div>`;
+const heroName=()=>P.hero=='uni'?'یونیکورن':P.hero=='blk'?'آدمک':'هدهد';
 function octopus(mood,w){return `<svg class="boss ${mood}" width="${w}" viewBox="0 0 120 100" stroke="#14365c" stroke-width="3" stroke-linecap="round">
  <g fill="none" stroke="#7b3fc4" stroke-width="10">${[14,34,54,70,90,108].map((x,i)=>`<path class="leg" d="M${36+i*10} 66Q${x} 74 ${x+(i<3?-6:6)} 94"/>`).join('')}</g>
  <path d="M28 70Q16 6 60 6T92 70Q60 84 28 70Z" fill="#9b59d9"/><circle cx="46" cy="42" r="10" fill="#fff"/><circle cx="74" cy="42" r="10" fill="#fff"/><circle cx="48" cy="44" r="4" fill="#14365c"/><circle cx="72" cy="44" r="4" fill="#14365c"/>
@@ -1311,7 +1328,7 @@ function fly(from,to,txt,cls){if(!from||!to)return;const a=from.getBoundingClien
  if(e.animate)e.animate([{transform:'translate(0,0) scale(.6)'},{transform:`translate(${dx/2}px,${dy/2-90}px) scale(1.5) rotate(180deg)`},{transform:`translate(${dx}px,${dy}px) scale(.8) rotate(360deg)`}],{duration:cls=='trip'?1400:550,easing:'ease-in-out',fill:'forwards'});
  setTimeout(()=>e.remove(),cls=='trip'?1500:600)}
 function pickHero(back){
- app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="home">خانه</button></div><h2 class="title">دوستت را انتخاب کن</h2><div class="opts"><button data-h="hud" class="${P.hero!='uni'?'ok':''}">${hoopoe('idle',130)}هدهد</button><button data-h="uni" class="${P.hero=='uni'?'ok':''}">${unicorn('idle',130)}یونیکورن</button></div>${P.hero=='uni'?`<p class="hint">رنگ یونیکورن</p><div class="colors">${Object.entries(UNI).map(([k,v])=>`<button data-c="${k}" style="background:${v[0]}" class="${(P.color||'white')==k?'on':''}">${v[1]}</button>`).join('')}</div>`:''}</div>`;
+ app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="home">خانه</button></div><h2 class="title">دوستت را انتخاب کن</h2><div class="opts"><button data-h="hud" class="${P.hero!='uni'&&P.hero!='blk'?'ok':''}">${hoopoe('idle',130)}هدهد</button><button data-h="uni" class="${P.hero=='uni'?'ok':''}">${unicorn('idle',130)}یونیکورن</button><button data-h="blk" class="${P.hero=='blk'?'ok':''}">${blocky('idle',130)}آدمک</button></div>${P.hero=='uni'?`<p class="hint">رنگ یونیکورن</p><div class="colors">${Object.entries(UNI).map(([k,v])=>`<button data-c="${k}" style="background:${v[0]}" class="${(P.color||'white')==k?'on':''}">${v[1]}</button>`).join('')}</div>`:''}</div>`;
  document.getElementById('home').onclick=back;
  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{P.hero=b.dataset.h;save();sfx('fly');pickHero(back)});
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.color=b.dataset.c;save();sfx('buy');pickHero(back)});
@@ -1544,7 +1561,7 @@ function map(){
  app.querySelectorAll('.isle:not(.lock)').forEach(b=>b.onclick=()=>+b.dataset.i<LEVELS.length?play(+b.dataset.i):prize());
  scrollTo(0,0);const now=app.querySelector('.isle.now');if(now&&stars[0])now.scrollIntoView({block:'center'});
  app.insertAdjacentHTML('beforeend','<span class="fish">🐠</span>');
- if(flown!=null&&now){sfx('fly');fly(app.querySelector(`.isle[data-i="${flown}"]`),now,P.hero=='uni'?unicorn('happy',80):hoopoe('happy',80),'trip');flown=null}
+ if(flown!=null&&now){sfx('fly');fly(app.querySelector(`.isle[data-i="${flown}"]`),now,hero('happy',80),'trip');flown=null}
 }
 function play(n){
  const list=mix(LEVELS[n]),kind=list[0].k,pool=kind=='syn'?syn:kind=='ant'?ant:kind=='fam'?fam:[];
@@ -1764,4 +1781,168 @@ function spellRound(g){
 }
 const map10=map;
 map=function(){map10();if(subject=='فارسی'){const bar=app.querySelector('.bar10');bar.insertAdjacentHTML('beforeend','<button class="pill" id="sl">✍️ املا</button>');document.getElementById('sl').onclick=spellMenu}};
+// ورژن ۱۳: گنج دانایی، رتبه، آلبوم کارت، آدمک بلوکی، برج دانایی، خانه‌ی مرتب
+function blocky(mood,w){const sad=mood=='sad',hap=mood=='happy';
+ const R=(x,y,a,b,c,r=5)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="${r}" fill="${c}"/>`;
+ return `<svg width="${w}" viewBox="0 0 140 140" stroke="#14365c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${outfit('back')}
+ ${R(52,112,16,24,'#2f4b7c',3)}${R(76,112,16,24,'#2f4b7c',3)}${R(48,130,22,9,'#fff',3)}${R(74,130,22,9,'#fff',3)}
+ ${R(30,84,16,34,'#7b4fd0')}${R(98,84,16,34,'#7b4fd0')}${R(31,112,14,11,'#f2c19a',3)}${R(99,112,14,11,'#f2c19a',3)}
+ ${R(46,80,52,36,'#7b4fd0')}<path d="M64 82l8 10 8-10" fill="none" stroke="#ffe14d"/>
+ ${R(44,30,56,52,'#f7cfa8',10)}<path d="M42 50V34q0-10 12-10h38q12 0 12 14v26l-8-4V44q-20 2-30-6q-8 10-24 12Z" fill="#4a2c22"/>
+ ${hap?'<path d="M60 55q6-8 12 0M82 55q6-8 12 0" fill="none"/>':`<g fill="#14365c" stroke="none"><rect x="64" y="49" width="7" height="10" rx="3"/><rect x="85" y="49" width="7" height="10" rx="3"/></g>`}
+ <path d="${sad?'M68 73q10-8 20 0':'M66 67q12 11 24 0'}" fill="none"/>${outfit()}</svg>`}
+
+/* سؤال‌های تازه */
+const NEW13=`ضرب‌المثل|1|«قطره قطره جمع گردد وانگهی دریا شود» یعنی:|چیزهای کم، کم‌کم زیاد می‌شود|دریا از یک رود پر می‌شود|باران همیشه زیاد است|آب را باید جوشاند
+ضرب‌المثل|1|«جوجه را آخر پاییز می‌شمارند» یعنی:|نتیجه‌ی کار در پایان معلوم می‌شود|جوجه‌ها فقط در پاییز به دنیا می‌آیند|شمردن کار سختی است|باید زود تصمیم گرفت
+ضرب‌المثل|1|«یک دست صدا ندارد» یعنی:|با همکاری کار بهتر پیش می‌رود|باید آرام حرف زد|دست زدن کار خوبی نیست|تنها کار کردن سریع‌تر است
+ضرب‌المثل|1|«با یک گل بهار نمی‌شود» یعنی:|یک نشانه‌ی خوب برای نتیجه کافی نیست|گل فقط در بهار می‌روید|گل‌ها را نباید چید|بهار کوتاه است
+ضرب‌المثل|1|«کار امروز را به فردا مینداز» یعنی:|کارت را به موقع انجام بده|فردا کار نکن|همه‌ی کارها را با عجله تمام کن|اول استراحت کن
+ضرب‌المثل|1|«از تو حرکت، از خدا برکت» یعنی:|اگر تلاش کنی نتیجه می‌گیری|باید همیشه سفر کرد|بدون تلاش هم می‌رسی|دویدن برای سلامتی خوب است
+ضرب‌المثل|1|«دیگ به دیگ می‌گوید رویت سیاه» درباره‌ی کسی است که:|عیب خودش را نمی‌بیند و از دیگران ایراد می‌گیرد|آشپزی بلد نیست|دیگ‌هایش را نمی‌شوید|رنگ سیاه را دوست دارد
+ضرب‌المثل|1|«آب در کوزه و ما تشنه‌لبان می‌گردیم» یعنی:|چیزی که دنبالش هستیم نزدیک ماست|کوزه آب را خنک می‌کند|باید راه زیادی برویم|آب کمیاب است
+ضرب‌المثل|1|ادامه‌ی «نابرده رنج» چیست؟|گنج میسر نمی‌شود|کار تمام نمی‌شود|خواب شیرین نمی‌شود|درس آسان نمی‌شود
+ضرب‌المثل|1|دوستت می‌خواهد تند و بی‌فکر مشقش را بنویسد. کدام مَثَل به او می‌خورد؟|عجله کار شیطان است|یک دست صدا ندارد|جوینده یابنده است|هر که بامش بیش، برفش بیشتر
+چیستان|1|دندان دارم ولی غذا نمی‌خورم و موها را مرتب می‌کنم.|شانه|قیچی|مسواک|آینه
+چیستان|1|هر چه از من بیشتر برداری، بزرگ‌تر می‌شوم.|چاله|کوه|مداد|کیسه‌ی برنج
+چیستان|1|در سرما سخت می‌شوم، در گرما روان، و روی آتش به هوا می‌روم.|آب|سنگ|چوب|نمک
+چیستان|1|دست ندارم، ولی میخ آهنی را به سوی خودم می‌کشم.|آهنربا|چکش|انبردست|پیچ‌گوشتی
+چیستان|1|چهار ضلع برابر دارم و چهار گوشه‌ی راست.|مربع|مستطیل|لوزی|مثلث
+چیستان|1|عددی هستم که اگر دو برابرم را با ۱۰ جمع کنی، ۳۰ می‌شود.|۱۰|۲۰|۱۵|۵
+چیستان|1|کوه و رود و شهر را از بالا، روی یک کاغذ نشانت می‌دهم.|نقشه|تقویم|روزنامه|نقاشی چهره
+چیستان|1|روی بام‌های یزد می‌ایستم و باد را به خانه می‌برم.|بادگیر|ناودان|دودکش|پنجره
+چیستان|1|در آفتاب همراهت می‌آیم و در تاریکیِ کامل گم می‌شوم.|سایه|کفش|صدا|کلاه
+چیستان|1|شب در آسمان می‌درخشم، ولی از خودم نوری ندارم.|ماه|خورشید|ستاره‌ی قطبی|آتش`;
+// سؤال‌های کاربردی که به درس‌ها اضافه می‌شوند
+const APPLY13=`ریاضی|1|مریم ۳۵۰۰ تومان داشت و ۱۲۵۰ تومان خرج کرد. چقدر برایش ماند؟|۲۲۵۰|۴۷۵۰|۲۳۵۰|۲۱۵۰
+ریاضی|1|کتابخانه‌ای ۱۲۴۰ کتاب داشت و ۳۶۰ کتاب تازه خرید. حالا چند کتاب دارد؟|۱۶۰۰|۸۸۰|۱۵۰۰|۴۸۴۰
+ریاضی|2|کیکی ۸ تکه‌ی برابر دارد. علی ۳ تکه خورد. چه کسری از کیک مانده است؟|۵/۸|۳/۸|۵/۳|۳/۵
+ریاضی|3|در هر جعبه ۲۴ مداد است. در ۵ جعبه چند مداد است؟|۱۲۰|۲۹|۱۰۰|۱۴۰
+ریاضی|3|۹۶ دانش‌آموز در گروه‌های ۸ نفره می‌نشینند. چند گروه می‌شود؟|۱۲|۸۸|۱۴|۱۰۴
+ریاضی|4|سارا ۲ متر روبان دارد و ۷۵ سانتی‌متر می‌بُرد. چند سانتی‌متر می‌ماند؟|۱۲۵|۷۳|۲۷۵|۱۳۵
+ریاضی|4|زنگ تفریح از ۹:۴۵ شروع شد و ۲۰ دقیقه بود. کی تمام شد؟|۱۰:۰۵|۹:۶۵|۱۰:۱۵|۹:۲۵
+ریاضی|5|یک دفتر ۲٫۵ و یک پاک‌کن ۱٫۲ هزار تومان است. روی هم چند هزار تومان؟|۳٫۷|۱٫۳|۴٫۵|۲٫۷
+علوم|2|مادر می‌خواهد برنج را از آب جدا کند. کدام وسیله بهتر است؟|آبکش|آهنربا|قیف بدون صافی|قاشق چای‌خوری
+علوم|5|چرا دسته‌ی قابلمه را از چوب یا پلاستیک می‌سازند؟|گرما را کم منتقل می‌کنند|گرما را زیاد منتقل می‌کنند|از فلز سنگین‌ترند|آتش را خاموش می‌کنند
+علوم|7|پیچ‌های آهنی لای خاک‌اره ریخته‌اند. آسان‌ترین راه جدا کردن؟|با آهنربا|با صافی|با جوشاندن|با حل کردن در آب
+اجتماعی|6|صبح رو به خورشیدِ در حال طلوع ایستاده‌ای. پشت سرت کدام جهت است؟|غرب|شرق|شمال|جنوب
+اجتماعی|19|بعد از اردو، زباله‌ها مانده‌اند و سطلی نیست. بهترین کار؟|در کیسه با خود ببریم|زیر خاک پنهان کنیم|در رود بریزیم|همان‌جا بسوزانیم`;
+const read13=t=>t.split('\n').map(l=>{const[b,d,q,a,...w]=l.split('|');return{b,d:fa(+d),q,a,w,k:'quiz'}});
+const FUN=read13(NEW13),XQ=read13(APPLY13);XQ.forEach(x=>x.x=1);
+Object.assign(WHY,{'کیکی ۸ تکه‌ی برابر دارد. علی ۳ تکه خورد. چه کسری از کیک مانده است؟':'۸ منهای ۳ می‌شود ۵ تکه از ۸.','عددی هستم که اگر دو برابرم را با ۱۰ جمع کنی، ۳۰ می‌شود.':'۱۰ دو بار می‌شود ۲۰، و ۲۰ با ۱۰ می‌شود ۳۰.','صبح رو به خورشیدِ در حال طلوع ایستاده‌ای. پشت سرت کدام جهت است؟':'خورشید از شرق طلوع می‌کند، پس پشت سرت غرب است.','شب در آسمان می‌درخشم، ولی از خودم نوری ندارم.':'ماه نور خورشید را بازتاب می‌کند.'});
+FUN.forEach(x=>{if(x.b=='ضرب‌المثل')WHY[x.q]=x.q.includes('»')&&x.q.includes('یعنی')?'یعنی '+x.a+'.':x.a.includes('عجله')?'کاری که با عجله باشد خراب می‌شود.':'نابرده رنج، گنج میسر نمی‌شود.'});
+const levels12=levelsOf;
+levelsOf=function(sub){const out=levels12(sub);
+ const used={};XQ.filter(x=>x.b==sub).forEach(x=>{const ls=out.filter(l=>l[0].d==x.d&&l[0].k=='quiz');if(ls.length){used[x.d]=used[x.d]||0;ls[used[x.d]++%ls.length].push(x)}});
+ return out};
+
+/* رتبه و کارت */
+const RANKS=[['تازه‌کار',0],['کاوشگر',50,'kool'],['پژوهشگر',150,'coat'],['دانشمند',350,'observatory'],['استاد دانایی',600]];
+const S13='stroke="#14365c" stroke-width="2.5" stroke-linejoin="round"';
+const wear13=(k,n,c,slot,svg,rank)=>WEAR[k]={n,c,slot,rank,svg:`<g ${S13}>${svg}</g>`};
+wear13('kool','کوله‌ی کاوشگر',0,'back','<rect x="14" y="74" width="40" height="46" rx="12" fill="#2e8b57"/><rect x="18" y="96" width="30" height="18" rx="6" fill="#ffc52e"/>','کاوشگر');
+wear13('coat','روپوش آزمایشگاه',0,'body','<path d="M46 84l18-4 8 16 8-16 18 4 6 40H40Z" fill="#fff"/><path d="M72 96v28" fill="none"/><circle cx="58" cy="108" r="3" fill="#49bfff"/>','پژوهشگر');
+wear13('phones','هدفون',150,'head','<path d="M46 56Q44 18 73 18T100 56" fill="none" stroke="#2b2b3a" stroke-width="7"/><rect x="38" y="46" width="14" height="24" rx="7" fill="#ff6b57"/><rect x="94" y="46" width="14" height="24" rx="7" fill="#ff6b57"/>');
+wear13('goggles','عینک آزمایشگاه',120,'eyes','<rect x="54" y="43" width="50" height="22" rx="10" fill="#8fe3ff99" stroke-width="4"/><path d="M54 52L45 48M104 52l6-4" fill="none"/>');
+wear13('camera','دوربین عکاسی',250,'hand','<rect x="94" y="98" width="36" height="24" rx="5" fill="#2b2b3a"/><rect x="100" y="92" width="14" height="8" fill="#2b2b3a"/><circle cx="112" cy="110" r="8" fill="#8fe3ff"/>');
+wear13('scope','تلسکوپ دستی',300,'hand','<path d="M92 118l30-30 9 9-30 30Z" fill="#7b4fd0"/><path d="M120 86l9-7 10 10-7 9Z" fill="#ffc52e"/>');
+wear13('guitar','گیتار',350,'hand','<path d="M110 106l20-34" stroke="#8a5a2b" stroke-width="7" fill="none"/><circle cx="103" cy="116" r="17" fill="#e2893a"/><circle cx="112" cy="102" r="11" fill="#e2893a"/><circle cx="106" cy="111" r="5" fill="#4a2c22"/>');
+const deco13=(k,o,spot)=>{DECO[k]={...o,s:g_(o.s),spot};SPOTS[k]=spot};
+deco13('observatory',{n:'رصدخانه',gift:'دانشمند',s:'<path d="M-26 0v-30h52V0Z" fill="#e9ddff"/><path d="M-30-30q30-40 60 0Z" fill="#7b4fd0"/><path d="M0-46l24-20 6 7-24 20Z" fill="#ffc52e"/>'},[75,200]);
+deco13('lab',{n:'آزمایشگاه',c:400,s:'<path d="M-28 0v-36h56V0Z" fill="#d6f6ff"/><path d="M-32-36h64v-8h-64Z" fill="#2e8b57"/><path d="M-6-28v8l-10 16h32L6-20v-8Z" fill="#59d98e"/>'},[230,220]);
+deco13('library',{n:'کتابخانه‌ی جزیره',c:400,s:'<path d="M-30 0v-32h60V0Z" fill="#fff0d4"/><path d="M-34-32L0-54l34 22Z" fill="#a8612c"/><path d="M-20-26h8v26h-8ZM-4-26h8v26h-8ZM12-26h8v26h-8Z" fill="#49bfff"/>'},[110,225]);
+deco13('studio',{n:'استودیوی موسیقی',c:450,s:'<path d="M-28 0v-36h56V0Z" fill="#ff8fc0"/><path d="M-32-36h64v-8h-64Z" fill="#2b2b3a"/><text y="-8" text-anchor="middle" font-size="28" fill="#fff">♫</text>'},[280,230]);
+const CARDS=[['🩺','ابن‌سینا','پزشک بزرگ و نویسنده‌ی کتاب «قانون»',1],['🌍','ابوریحان بیرونی','اندازه‌ی کره‌ی زمین را حساب کرد',1],['🏛️','تخت‌جمشید','یادگار بزرگ دوره‌ی هخامنشیان در فارس',0],['🗻','دماوند','بلندترین قله‌ی ایران',0],['🌬️','بادگیرهای یزد','خانه را بدون برق خنک می‌کنند',0],['🧱','چغازنبیل','معبد ایلامی نزدیک شوش',0],['➗','خوارزمی','از بنیان‌گذاران جبر',1],['⚗️','رازی','پزشک و شیمی‌دان، کاشف الکل',1],['📅','خیام','در ساختن تقویم جلالی نقش داشت',1],['🌌','عبدالرحمن صوفی','ستاره‌ها را رصد و صورت‌های فلکی را نقاشی کرد',1],['💧','کرجی','درباره‌ی پیدا کردن آب‌های زیرزمینی کتاب نوشت',2],['🏅','مریم میرزاخانی','نخستین زن برنده‌ی مدال فیلدز در ریاضی',2]];
+const RARE=['معمولی','کمیاب','افسانه‌ای'],ORDER=[2,0,3,1,4,6,5,7,8,9,10,11];
+const nKnown=()=>Object.keys(P.known).length,rankNo=()=>RANKS.reduce((r,x,i)=>nKnown()>=x[1]?i:r,0);
+function reward13(){const r=rankNo();let msg='';RANKS.slice(1,r+1).forEach(([n,,k])=>{if(k&&!P.own.includes(k)){P.own.push(k);msg='🎖️ رتبه‌ی تازه: '+n}});
+ if(r==4&&!P.cert){P.cert=1;msg='🎖️ استاد دانایی شدی! لوح افتخار در آلبوم است'}save();return msg}
+function card13(id){if(P.boss[id])return '';P.boss[id]=1;const i=ORDER.find(i=>!P.cards.includes(i));if(i==null){save();return ''}P.cards.push(i);save();return `🃏 کارت تازه: ${CARDS[i][1]}`}
+// پیشرفت قبلی از ستاره‌ها منتقل می‌شود
+const OLDQ='وقتی آب‌نمک را صاف می‌کنیم، چه چیزی روی صافی می‌ماند؟',NEWQ='آب‌نمکی را که ماسه دارد صاف می‌کنیم. چه چیزی روی صافی می‌ماند؟';
+for(const k of Object.keys(saved))if(k.includes(OLDQ))saved[k.replace(OLDQ,NEWQ)]=saved[k];
+P.cards=P.cards||[];P.boss=P.boss||{};
+if(!P.known){P.known={};SUBJECTS.forEach(s=>{const ls=levelsOf(s);ls.forEach((l,i)=>{if(!saved[key(l)])return;l.filter(x=>!x.x).forEach(x=>P.known[qid(x)]=1);if(!ls[i+1]||ls[i+1][0].d!=l[0].d)card13(s+'|'+l[0].d)})});reward13()}
+let news13='';
+const record12=record;
+record=function(it,ok,sub){record12(it,ok,sub);if(ok){P.known[qid(it)]=1;news13=reward13()||news13}save()};
+const boss12=bossWon;
+bossWon=function(d){return [boss12(d),card13(subject+'|'+d),news13].filter(Boolean).join('<br>')};
+
+const rankBar=()=>{const r=rankNo(),n=nKnown(),next=RANKS[r+1],p=next?Math.round((n-RANKS[r][1])*100/(next[1]-RANKS[r][1])):100;
+ return `<div class="rank13"><b>🎖️ ${RANKS[r][0]}</b><span>${next?fa(next[1]-n)+' پاسخ تا '+next[0]:'بالاترین رتبه'}</span><i><u style="width:${p}%"></u></i></div>`};
+function album(){
+ screen10('آلبوم کارت',rankBar()+`<p class="hint">${fa(P.cards.length)} از ${fa(CARDS.length)} کارت. هر غول تازه، یک کارت.</p><div class="cards13">${CARDS.map((c,i)=>P.cards.includes(i)?`<div class="r${c[3]}"><em>${c[0]}</em><b>${c[1]}</b><p>${c[2]}</p><small>${RARE[c[3]]}</small></div>`:'<div class="no13"><em>❔</em><b>هنوز نداری</b></div>').join('')}</div>`+(rankNo()==4?'<div class="cert13">📜<h3>لوح افتخار</h3><p>لیا، استاد دانایی</p><p>برای ۶۰۰ پاسخ درستِ گوناگون</p></div>':''));
+}
+
+/* گنج دانایی */
+function quizRun(list,done,title,sub){
+ let i=0,right=0;const next=()=>{
+  if(i>=list.length){party();sfx('win');done(right);return}
+  const it=list[i];
+  screen10(title+' '+fa(i+1)+' از '+fa(list.length),`<div class="sign"><div class="word ask">${it.q}</div></div><div class="guide">${hero('idle',120)}</div><div class="opts">${mix([it.a,...it.w]).map(o=>`<button>${o}</button>`).join('')}</div>`,wisdom);
+  $$('.opts button').forEach(b=>b.onclick=()=>{$$('.opts button').forEach(x=>{x.disabled=true;if(x.textContent==it.a)x.classList.add('ok')});
+   const ok=b.textContent==it.a;record(it,ok,sub);if(ok){right++;earn(10);sfx('ok')}else{b.classList.add('no');sfx('bad')}
+   app.querySelector('.play').insertAdjacentHTML('beforeend',`<p class="hint">${WHY[it.q]||''}</p><button class="big" id="nx">${ok?'بعدی':'فهمیدم'}</button>`);
+   const x=document.getElementById('nx');x.onclick=()=>{i++;next()};x.scrollIntoView({block:'nearest'})});
+ };next();
+}
+function wisdom(){
+ screen10('گنج دانایی',`<div class="guide">${hero('idle',150)}</div><div class="list10"><button data-b="ضرب‌المثل">🪔 ضرب‌المثل<small>معنی مَثَل‌ها را پیدا کن</small></button><button data-b="چیستان">🧩 چیستان<small>فکر کن و حدس بزن</small></button></div>`);
+ $$('[data-b]').forEach(b=>b.onclick=()=>{const s=b.dataset.b,l=FUN.filter(x=>x.b==s);
+  const todo=mix(l.filter(x=>!P.known[qid(x)])),rest=mix(l.filter(x=>P.known[qid(x)]));
+  quizRun([...todo,...rest].slice(0,5),r=>screen10('آفرین!',`<p class="hint">${fa(r)} از ۵ درست<br>${news13}</p><div class="guide">${hero('happy',160)}</div>`,wisdom),s,s)});
+}
+
+/* برج دانایی */
+function cube(x,y,c,n){return `<g transform="translate(${x} ${y})" stroke="#14365c" stroke-width="2.5" stroke-linejoin="round"><path d="M0 0L40-14 80 0 40 14Z" fill="${c[0]}"/><path d="M0 0L40 14V38L0 24Z" fill="${c[1]}"/><path d="M40 14L80 0V24L40 38Z" fill="${c[2]}"/><text x="20" y="28" font-size="14" text-anchor="middle" stroke="none" fill="#fff">${n}</text></g>`}
+function towerSvg(f){const C=[['#8ee6a0','#35a85a','#2a8a49'],['#9fdcff','#2f8fd0','#2472a8'],['#d4b8ff','#7b4fd0','#613cab'],['#ffe08a','#e79a1f','#bf7c12']];
+ const pos=i=>[i%2?170:110,330-i*27];let s='';for(let i=0;i<=10;i++){const[x,y]=pos(i);s+=cube(x,y,C[i%4],i?fa(i):'')}
+ const[x,y]=pos(f),[tx,ty]=pos(10);
+ return `<svg class="tower13" viewBox="0 0 360 380" width="100%"><text x="${tx+40}" y="${ty-24}" font-size="30" text-anchor="middle">${f<10?'🏁':''}</text>${s}<g transform="translate(${x+12} ${y-55})">${hero('idle',60).replace(/<\/?div[^>]*>/g,'').replace('<svg ','<svg height="60" ')}</g></svg>`}
+function tower(){
+ const src=mix([...QS.filter(x=>['علوم','اجتماعی','ریاضی','دستور'].includes(x.b)),...XQ,...FUN]);let f=0,i=0;
+ const next=()=>{
+  if(f==10){P.towers=(P.towers||0)+1;earn(100);party();sfx('win');screen10('به بالای برج رسیدی! 🏆',towerSvg(10)+`<p class="hint">۱۰۰ سکه جایزه<br>${news13}</p>`);return}
+  const it=src[i++%src.length];
+  screen10('برج دانایی',`<p class="hint">طبقه‌ی ${fa(f)} از ۱۰</p>${towerSvg(f)}<div class="sign"><div class="word ask">${it.q}</div></div><div class="opts">${choices(it).map(o=>`<button>${o}</button>`).join('')}</div>`);
+  $$('.opts button').forEach(b=>b.onclick=()=>{$$('.opts button').forEach(x=>{x.disabled=true;if(x.textContent==it.a)x.classList.add('ok')});
+   const ok=b.textContent==it.a;record(it,ok,it.b);
+   if(ok){f++;earn(5);sfx('ok');setTimeout(()=>{if(document.querySelector('.tower13'))next()},700)}
+   else{b.classList.add('no');sfx('bad');app.querySelector('.play').insertAdjacentHTML('beforeend',`<p class="hint">${WHY[it.q]||''}</p><button class="big" id="nx">فهمیدم</button>`);const x=document.getElementById('nx');x.onclick=next;x.scrollIntoView({block:'nearest'})}
+  });
+ };next();
+}
+
+/* فروشگاه: زبانه‌ی کلاسیک و جایزه‌های رتبه */
+const CLASSIC=['tiara','bunny','ribbon','cat','heartg','flowers'];
+shop=function(back){
+ const tabs={...SLOTS,old:'کلاسیک'};
+ const items=Object.entries(WEAR).filter(([k,w])=>cat=='old'?CLASSIC.includes(k):w.slot==cat&&!CLASSIC.includes(k)).sort((a,b)=>!!b[1].rank-!!a[1].rank);
+ app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="home">خانه</button>${coinBar()}</div><h2 class="title">فروشگاه ${heroName()}</h2><div class="guide">${hero('idle',170)}</div><div class="cats">${Object.entries(tabs).map(([k,n])=>`<button data-c="${k}" class="${k==cat?'on':''}">${n}</button>`).join('')}</div><div class="opts">${items.map(([k,w])=>{const own=P.own.includes(k),on=P.wear[w.slot]==k;return `<button data-k="${k}" class="${on?'ok':''}" ${!own&&(w.rank||P.coins<w.c)?'disabled':''}><svg class="thumb13" width="86" height="64">${w.svg}</svg>${w.n}<small>${on?'پوشیده':own?'بپوش':w.rank?'🎖️ رتبه‌ی '+w.rank:'🪙 '+fn(w.c)}</small></button>`}).join('')}</div></div>`;
+ app.querySelectorAll('.thumb13').forEach(s=>{const b=s.getBBox();s.setAttribute('viewBox',`${b.x-6} ${b.y-6} ${b.width+12} ${b.height+12}`)});
+ document.getElementById('home').onclick=back;
+ $$('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;shop(back)});
+ $$('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,w=WEAR[k];
+  if(!P.own.includes(k)){P.coins-=w.c;P.own.push(k);P.wear[w.slot]=k;sfx('buy')}else if(P.wear[w.slot]==k)delete P.wear[w.slot];else P.wear[w.slot]=k;
+  save();shop(back)});
+};
+
+/* خانه‌ی مرتب */
+home=function(){
+ clearInterval(timer10);
+ const isl=SUBJECTS.map(s=>{const l=levelsOf(s),got=l.reduce((t,x)=>t+(saved[key(x)]||0),0);return `<button data-s="${s}"><b>${ICON[s]}</b>${s}<small>⭐ ${fa(got)}/${fa(l.length*3)}</small></button>`}).join('');
+ const dock=[['shop','👕','فروشگاه'],['isle','🏝️','جزیره‌ی من'],['alb','🃏','آلبوم'],['tales','🎬','داستان‌ها'],['nb','📒','دفتر'],['tr','🗺️','نقشه‌ی گنج'],['duo','👨‍👧','دونفره'],['pick','🧍','شخصیت']];
+ app.innerHTML=`<div class="play home13"><div class="top"><span></span>${coinBar()}</div><h1 class="logo">جزیره‌ی دانایی</h1>${rankBar()}<div class="guide">${hero('idle',120)}</div><div class="isl13">${isl}</div><div class="big13"><button id="wis">🧩 گنج دانایی<small>ضرب‌المثل و چیستان</small></button><button id="tow">🧱 برج دانایی<small>۱۰ طبقه تا قله</small></button></div><div class="dock13">${dock.map(([i,e,n])=>`<button id="${i}"><b>${e}</b>${n}</button>`).join('')}</div><button class="rp13" id="rp">📊 والدین (نگه دار)</button></div>`;
+ $$('[data-s]').forEach(b=>b.onclick=()=>{choose(b.dataset.s);map()});
+ const on=(id,f)=>document.getElementById(id).onclick=f;
+ on('shop',()=>shop(home));on('isle',()=>island(home));on('alb',album);on('tales',()=>tales(home));on('nb',notebook);on('tr',treasure);on('duo',duo);on('pick',()=>pickHero(home));on('wis',wisdom);on('tow',tower);
+ let t;const r=document.getElementById('rp');r.onpointerdown=()=>t=setTimeout(report,1500);r.onpointerup=r.onpointerleave=r.onpointercancel=()=>clearTimeout(t);r.oncontextmenu=e=>e.preventDefault();
+ muteBtn();scrollTo(0,0);
+};
+// چند مرحله‌ی یک درس، شماره‌ی بخش می‌گیرند تا نام‌ها تکراری نباشد
+const map12=map;
+map=function(){map12();app.querySelectorAll('.isle').forEach(g=>{const i=+g.dataset.i,l=LEVELS[i],t=g.querySelector('text[font-size="12"],text[font-size="15"]');if(!l||!t)return;
+ const same=LEVELS.map((x,j)=>x[0].d==l[0].d?j:-1).filter(j=>j>=0);if(same.length>1)t.textContent+=' • '+fa(same.indexOf(i)+1)})};
+home();
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
